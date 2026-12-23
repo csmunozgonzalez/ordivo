@@ -40,7 +40,7 @@ struct CategoryItem: Identifiable, Codable, Hashable {
         defaults.first(where: { $0.name == categoryName })?.subtopics ?? []
     }
 
-    static let defaults: [CategoryItem] = Profile.categories
+    static var defaults: [CategoryItem] { Profile.categories }
 }
 
 enum DocumentType: String, Codable, Hashable, CaseIterable {
@@ -610,11 +610,13 @@ struct AppSettings: Codable {
     static func makeDefault() -> AppSettings {
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         let downloads = "\(home)/Downloads"
+        let folderName = L10n.isSpanish ? "Organizado" : "Organized"
+        let backupName = L10n.isSpanish ? "Respaldo_Ordivo" : "Ordivo_Backup"
         let destRoot: String
         if let externalDrive = Profile.externalDrive, FileManager.default.fileExists(atPath: externalDrive) {
-            destRoot = "\(externalDrive)/Organizado"
+            destRoot = "\(externalDrive)/\(folderName)"
         } else {
-            destRoot = "\(downloads)/Organizado"
+            destRoot = "\(downloads)/\(folderName)"
         }
 
         // Auto-detect BOTH Google Drive and iCloud Drive for parallel redundant backup
@@ -622,8 +624,8 @@ struct AppSettings: Codable {
         let cloudStorageDir = "\(home)/Library/CloudStorage"
         if let items = try? FileManager.default.contentsOfDirectory(atPath: cloudStorageDir),
            let gdrive = items.first(where: { $0.hasPrefix("GoogleDrive-") && !$0.contains("(") }) {
-            let candidate = "\(cloudStorageDir)/\(gdrive)/My Drive/Respaldo_Ordivo"
-            let altCandidate = "\(cloudStorageDir)/\(gdrive)/Mi unidad/Respaldo_Ordivo"
+            let candidate = "\(cloudStorageDir)/\(gdrive)/My Drive/\(backupName)"
+            let altCandidate = "\(cloudStorageDir)/\(gdrive)/Mi unidad/\(backupName)"
             if FileManager.default.fileExists(atPath: "\(cloudStorageDir)/\(gdrive)/Mi unidad") {
                 gdrivePath = altCandidate
             } else {
@@ -634,7 +636,7 @@ struct AppSettings: Codable {
         var icloudPath = ""
         let icloudRoot = "\(home)/Library/Mobile Documents/com~apple~CloudDocs"
         if FileManager.default.fileExists(atPath: icloudRoot) {
-            icloudPath = "\(icloudRoot)/Respaldo_Ordivo"
+            icloudPath = "\(icloudRoot)/\(backupName)"
         }
 
         var s = AppSettings(

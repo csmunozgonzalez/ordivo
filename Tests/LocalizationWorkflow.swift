@@ -42,5 +42,27 @@ enum LocalizationWorkflow {
         let legacyData = try JSONSerialization.data(withJSONObject: dict)
         let legacyDecoded = try JSONDecoder().decode(AppSettings.self, from: legacyData)
         precondition(legacyDecoded.appLanguage == .system)
+
+        // 5. Generic profile default folders & categories adapt to EN/ES
+        if Profile.name == "genérico" {
+            L10n.setLanguage(.en)
+            let enCats = Profile.categories.map(\.name)
+            precondition(enCats.contains("Work & Business") && enCats.contains("Engineering & Code") && enCats.contains("Finance & Legal") && enCats.contains("Media & Archive"))
+            precondition(ReviewedTopic.invoice.category == "Finance & Legal")
+            precondition(AppSettings.makeDefault().destinationRootPath.hasSuffix("/Organized"))
+
+            L10n.setLanguage(.es)
+            let esCats = Profile.categories.map(\.name)
+            precondition(esCats.contains("Trabajo y Negocios") && esCats.contains("Ingeniería y Código") && esCats.contains("Finanzas y Legal") && esCats.contains("Recursos y Archivo"))
+            precondition(ReviewedTopic.invoice.category == "Finanzas y Legal")
+            precondition(AppSettings.makeDefault().destinationRootPath.hasSuffix("/Organizado"))
+        }
+
+        // 6. FirstLaunch accepts both Organized and Organizado inside watched folder
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("ordivo-l10n-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tmp) }
+        precondition(FirstLaunch.problem(watch: tmp.path, destination: tmp.appendingPathComponent("Organized").path) == nil)
+        precondition(FirstLaunch.problem(watch: tmp.path, destination: tmp.appendingPathComponent("Organizado").path) == nil)
     }
 }

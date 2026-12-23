@@ -398,12 +398,12 @@ struct StructureBlueprintView: View {
 
     private func placeholderExample(for catName: String) -> String {
         switch catName {
-        case "Personal": return "Viaje a Milán o Viajes/Milán 2026"
+        case "Personal", "Personal & Learning": return L10n.t("Trip to Milan or Travel/Milan 2026", "Viaje a Milán o Viajes/Milán 2026")
         case "Legal y Contratos": return "Contratos/Clientes/2026"
-        case "Trabajo y Negocios": return "Marketing/Campañas 2026"
-        case "Proyectos Dev": return "iOS/Ordivo o Clientes/API"
-        case "Finanzas y Bancos": return "2026/Facturas"
-        default: return "Subcarpeta o Nivel2/Nivel3"
+        case "Trabajo y Negocios", "Work & Business": return L10n.t("Marketing/Campaigns 2026", "Marketing/Campañas 2026")
+        case "Proyectos Dev", "Engineering & Code": return L10n.t("macOS/Ordivo or Clients/API", "iOS/Ordivo o Clientes/API")
+        case "Finanzas y Bancos", "Finance & Legal": return L10n.t("2026/Invoices", "2026/Facturas")
+        default: return L10n.t("Subfolder or Level2/Level3", "Subcarpeta o Nivel2/Nivel3")
         }
     }
 }
@@ -1017,7 +1017,7 @@ struct StorageAndCloudView: View {
                                     .controlSize(.small)
                                 }
 
-                                Toggle("Ahorro de cuota iCloud: excluir videos pesados (.mp4/.mov), instaladores (.dmg/.zip) y Recursos y Archivo", isOn: $appState.settings.iCloudExcludeHeavyMedia)
+                                Toggle(L10n.t("Save iCloud quota: exclude heavy videos (.mp4/.mov), installers (.dmg/.zip), and Media & Archive", "Ahorro de cuota iCloud: excluir videos pesados (.mp4/.mov), instaladores (.dmg/.zip) y Recursos y Archivo"), isOn: $appState.settings.iCloudExcludeHeavyMedia)
                                     .font(.system(size: 12))
                                     .tint(OrdivoTheme.cyan)
                                     .onChange(of: appState.settings.iCloudExcludeHeavyMedia) { _, _ in appState.persistSoon() }

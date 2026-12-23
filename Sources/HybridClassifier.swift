@@ -179,6 +179,10 @@ final class HybridClassifier {
         ))
     }
 
+    func replaceDefaultCategories(_ newCategories: [CategoryItem]) {
+        categories = newCategories
+    }
+
     func removeExplicitRule(id: UUID) {
         explicitRules.removeAll { $0.id == id }
     }
@@ -731,7 +735,7 @@ final class HybridClassifier {
             }
 
             // 4. Apple Vision face cue for portrait/face themes
-            if features.faceCount > 0 && (foldedSub.contains("rostro") || foldedSub.contains("foto")) {
+            if features.faceCount > 0 && (foldedSub.contains("rostro") || foldedSub.contains("foto") || foldedSub.contains("photo") || foldedSub.contains("face")) {
                 score += 2.4
             }
 
@@ -748,12 +752,12 @@ final class HybridClassifier {
         var score = 0.2
         var reasons: [String] = []
         let catLower = category.name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current).lowercased()
-        let isDevPillar = catLower.contains("ingenier") || catLower.contains("dev") || catLower.contains("labs")
-        let isBusinessPillar = catLower.contains("empresa") || catLower.contains("negocio")
-        let isClientPillar = catLower.contains("cliente") || catLower.contains("consultor")
-        let isFinancePillar = catLower.contains("finanza") || catLower.contains("banco")
+        let isDevPillar = catLower.contains("ingenier") || catLower.contains("engineer") || catLower.contains("code") || catLower.contains("dev") || catLower.contains("labs")
+        let isBusinessPillar = catLower.contains("empresa") || catLower.contains("negocio") || catLower.contains("business") || catLower.contains("work")
+        let isClientPillar = catLower.contains("cliente") || catLower.contains("client") || catLower.contains("consultor")
+        let isFinancePillar = catLower.contains("finanza") || catLower.contains("finance") || catLower.contains("banco") || catLower.contains("legal")
         let isPersonalPillar = catLower.contains("personal")
-        let isResourcesPillar = catLower.contains("recurso") || catLower.contains("archivo")
+        let isResourcesPillar = catLower.contains("recurso") || catLower.contains("archivo") || catLower.contains("archive") || catLower.contains("media")
 
         let tokenSet = Set(features.tokens + features.parentTokens)
         let foldedName = features.filename

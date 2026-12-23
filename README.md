@@ -36,7 +36,7 @@
     ·
     <a href="#the-six-sections">Interface</a>
     ·
-    <a href="#installation">Installation</a>
+    <a href="#requirements--installation">Installation</a>
     ·
     <a href="#build-from-source">Build from Source</a>
     ·
@@ -95,13 +95,16 @@ Each section (`⌘1` … `⌘6`, `⌘,` for Settings) has its own lighting theme
    shasum -a 256 Ordivo-v1.0.0-macos-universal.zip
    ```
 3. Unzip and drag **`Ordivo.app`** into `/Applications`.
-4. **First launch (unsigned/ad-hoc open-source build):** Right-click `Ordivo.app` → **Open** (or allow it once under *System Settings → Privacy & Security*).
+4. **First launch (unsigned/ad-hoc open-source build):** Right-click `Ordivo.app` → **Open** (or allow it once under *System Settings → Privacy & Security*). On macOS 15 (Sequoia) or newer, if macOS still blocks the ad-hoc bundle, clear the download quarantine attribute once:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Ordivo.app
+   ```
 
 > **Permissions transparency:** Ordivo only asks for folder access you select, plus optional **Microphone & Speech Recognition** if you use the `🎙` voice button. See [SECURITY.md](SECURITY.md) for the full breakdown.
 
 ## Build from Source
 
-Requires macOS 14+ and Xcode Command Line Tools (`xcode-select --install`). No CocoaPods, no SPM fetch, no Electron.
+Requires macOS 14+ and **Xcode 15+** (needed for SwiftUI `@Observable` macros; no CocoaPods, no SPM fetch, no Electron).
 
 ```bash
 git clone https://github.com/csmunozgonzalez/ordivo.git

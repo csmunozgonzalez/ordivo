@@ -132,6 +132,11 @@ final class AppState: ObservableObject {
     func setLanguage(_ language: AppLanguage) {
         settings.appLanguage = language
         L10n.setLanguage(language)
+        if needsSetup && classifier.samples.isEmpty && classifier.explicitRules.isEmpty {
+            let updated = CategoryItem.defaults
+            classifier.replaceDefaultCategories(updated)
+            categories = updated
+        }
         languageVersion &+= 1
         persist()
         onLanguageChanged?()
@@ -275,7 +280,7 @@ final class AppState: ObservableObject {
     // MARK: - Watcher & Mount Notifications
 
     /// Folders inside the watched folder that the watcher never treats as new downloads.
-    nonisolated static let watcherIgnoredNames: Set<String> = ["Ordivo", "Organizado", "SortMind"]
+    nonisolated static let watcherIgnoredNames: Set<String> = ["Ordivo", "Organizado", "Organized", "SortMind"]
 
     func startWatcher() {
         let w = DownloadsWatcher(watchPath: settings.watchFolderPath, ignoredNames: Self.watcherIgnoredNames)
@@ -761,7 +766,7 @@ final class AppState: ObservableObject {
         let activePath = customPath ?? (batchSourcePath.isEmpty ? settings.watchFolderPath : batchSourcePath)
         batchSourcePath = activePath
         let scanMode = batchScanMode
-        let ignoredTopNames: Set<String> = ["Ordivo", "Organizado", "SortMind", "Respaldo_Ordivo"]
+        let ignoredTopNames: Set<String> = ["Ordivo", "Organizado", "Organized", "SortMind", "Respaldo_Ordivo", "Ordivo_Backup"]
         let skipDirNames: Set<String> = [
             "node_modules", ".git", ".next", "dist", "build", "DerivedData",
             ".venv", "venv", "__pycache__", "Pods", "vendor", ".cache", ".turbo",

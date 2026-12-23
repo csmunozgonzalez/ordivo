@@ -16,7 +16,7 @@ enum FirstLaunch {
         if target.count > watched.count, Array(target.prefix(watched.count)) == watched,
            !ignoredNames.contains(target[watched.count]) {
             return L10n.t(
-                "Inside the watched folder, the destination must be named “Organizado” or “Ordivo”; otherwise Ordivo would treat it as a new download.",
+                "Inside the watched folder, the destination must be named “Organized” or “Ordivo”; otherwise Ordivo would treat it as a new download.",
                 "Dentro de la carpeta vigilada, el destino debe llamarse «Organizado» u «Ordivo»; si no, Ordivo lo trataría como una descarga nueva."
             )
         }
@@ -55,7 +55,13 @@ struct FirstLaunchView: View {
                 Spacer(minLength: 12)
                 Menu {
                     ForEach(AppLanguage.allCases) { lang in
-                        Button { appState.setLanguage(lang) } label: {
+                        Button {
+                            appState.setLanguage(lang)
+                            if destination.hasSuffix("/Organizado") || destination.hasSuffix("/Organized") {
+                                let parent = (destination as NSString).deletingLastPathComponent
+                                destination = "\(parent)/\(L10n.isSpanish ? "Organizado" : "Organized")"
+                            }
+                        } label: {
                             if appState.settings.appLanguage == lang {
                                 Label(lang.displayName, systemImage: "checkmark")
                             } else {

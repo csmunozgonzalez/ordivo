@@ -781,7 +781,7 @@ final class FileOrganizerService {
         }
         let icloud = settings.iCloudFolderPath.trimmingCharacters(in: .whitespacesAndNewlines)
         if settings.iCloudSyncEnabled, !icloud.isEmpty {
-            let heavy = ["Recursos y Archivo", "pnpm-store-backup", "*.mp4", "*.mov", "*.mkv", "*.avi", "*.m4v", "*.3gp", "*.wmv", "*.vob", "*.mts", "*.mpg",
+            let heavy = ["Recursos y Archivo", "Media & Archive", "pnpm-store-backup", "*.mp4", "*.mov", "*.mkv", "*.avi", "*.m4v", "*.3gp", "*.wmv", "*.vob", "*.mts", "*.mpg",
                          "*.dmg", "*.pkg", "*.iso", "*.zip", "*.tar.gz", ".venv-*"]
             targets.append(.init(id: "icloud", name: "iCloud Drive", root: URL(fileURLWithPath: icloud, isDirectory: true),
                                  excludes: excludes + (settings.iCloudExcludeHeavyMedia ? heavy : [])))

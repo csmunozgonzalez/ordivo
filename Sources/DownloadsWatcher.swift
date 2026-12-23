@@ -22,7 +22,7 @@ final class DownloadsWatcher {
         "crdownload", "download", "part", "tmp", "opdownload", "aria2", "filepart"
     ]
 
-    init(watchPath: String, ignoredNames: Set<String> = ["Ordivo", "Organizado"]) {
+    init(watchPath: String, ignoredNames: Set<String> = ["Ordivo", "Organizado", "Organized"]) {
         self.watchPath = watchPath
         self.ignoredNames = ignoredNames
     }

@@ -36,7 +36,7 @@
     ·
     <a href="#las-seis-secciones">Interfaz</a>
     ·
-    <a href="#instalación">Instalación</a>
+    <a href="#requisitos-e-instalación">Instalación</a>
     ·
     <a href="#compilar-desde-el-código-fuente">Compilar</a>
     ·
@@ -95,11 +95,14 @@ Cada sección (`⌘1` … `⌘6`, `⌘,` para Ajustes) tiene su propia luz y una
    shasum -a 256 Ordivo-v1.0.0-macos-universal.zip
    ```
 3. Descomprime y arrastra **`Ordivo.app`** a `/Applications`.
-4. **Primer arranque (compilación open-source con firma ad-hoc):** clic derecho sobre `Ordivo.app` → **Abrir** (o autorízala una vez en *Ajustes del Sistema → Privacidad y Seguridad*).
+4. **Primer arranque (compilación open-source con firma ad-hoc):** clic derecho sobre `Ordivo.app` → **Abrir** (o autorízala una vez en *Ajustes del Sistema → Privacidad y Seguridad*). En macOS 15 (Sequoia) o superior, si macOS sigue bloqueando la app ad-hoc, limpia el atributo de cuarentena una sola vez:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Ordivo.app
+   ```
 
 ## Compilar desde el código fuente
 
-Solo requiere macOS 14+ y Xcode Command Line Tools (`xcode-select --install`). Sin Electron, sin CocoaPods ni dependencias externas.
+Solo requiere macOS 14+ y **Xcode 15+** (necesario para las macros `@Observable` de SwiftUI; sin Electron, sin CocoaPods ni dependencias externas).
 
 ```bash
 git clone https://github.com/csmunozgonzalez/ordivo.git

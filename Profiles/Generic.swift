@@ -11,7 +11,102 @@ enum Profile {
 // MARK: - Categorías y ajustes por defecto (Models.swift)
 
 extension Profile {
-    static let categories: [CategoryItem] = [
+    static var categories: [CategoryItem] {
+        L10n.isSpanish ? spanishCategories : englishCategories
+    }
+
+    private static let englishCategories: [CategoryItem] = [
+        CategoryItem(
+            name: "Work & Business",
+            icon: "building.2.fill",
+            colorHex: "FF375F",
+            keywords: ["business", "company", "brand", "branding", "logo", "marketing", "sales", "commercial", "proposal", "presentation", "deck", "meeting", "strategy", "plan", "campaign", "social", "product", "negocio", "empresa", "ventas"],
+            extensions: ["key", "pptx", "svg", "ai", "psd"],
+            subtopics: [
+                "Marketing & Brand",
+                "Sales & Proposals",
+                "Presentations",
+                "Company Documents"
+            ]
+        ),
+        CategoryItem(
+            name: "Clients",
+            icon: "briefcase.fill",
+            colorHex: "0A84FF",
+            keywords: ["client", "clients", "consulting", "quote", "estimate", "audit", "deliverable", "minutes", "meeting", "survey", "brief", "requirements", "cliente", "consultoria", "cotizacion"],
+            extensions: ["docx", "doc", "pages"],
+            subtopics: [
+                "Proposals & Quotes",
+                "Client Contracts",
+                "Deliverables",
+                "Meetings & Notes"
+            ]
+        ),
+        CategoryItem(
+            name: "Engineering & Code",
+            icon: "chevron.left.forwardslash.chevron.right",
+            colorHex: "5E5CE6",
+            keywords: ["repo", "github", "git", "code", "codigo", "dev", "swift", "python", "node", "api", "script", "docker", "server", "deploy", "config", "readme", "sql", "backend", "frontend"],
+            extensions: ["json", "py", "swift", "ts", "tsx", "js", "jsx", "html", "css", "yml", "yaml", "sh", "sql", "env", "ipynb", "xcodeproj"],
+            subtopics: [
+                "Code Projects",
+                "Scripts & Automation",
+                "Config & Credentials",
+                "Technical Docs"
+            ]
+        ),
+        CategoryItem(
+            name: "Finance & Legal",
+            icon: "banknote.fill",
+            colorHex: "30D158",
+            keywords: ["invoice", "payment", "receipt", "statement", "bank", "account", "card", "tax", "filing", "budget", "expenses", "income", "contract", "agreement", "nda", "policy", "insurance", "factura", "pago", "comprobante", "recibo", "extracto", "banco", "impuesto", "contrato"],
+            extensions: ["xlsx", "xls", "csv", "numbers"],
+            subtopics: [
+                "Banks & Statements",
+                "Payments & Receipts",
+                "Invoices & Billing",
+                "Taxes",
+                "Contracts & Legal",
+                "Insurance & Forms",
+                "Templates & Budgets"
+            ]
+        ),
+        CategoryItem(
+            name: "Personal & Learning",
+            icon: "person.crop.circle.fill",
+            colorHex: "64D2FF",
+            keywords: ["passport", "id", "identity", "license", "signature", "cv", "curriculum", "resume", "portfolio", "travel", "trip", "family", "home", "health", "medical", "book", "epub", "course", "university", "diploma", "certificate", "class", "homework", "reading", "pasaporte", "salud", "libro", "curso"],
+            extensions: ["epub", "mobi", "azw3", "cbz"],
+            subtopics: [
+                "Identity & Documents",
+                "Resume & CV",
+                "Health",
+                "Studies & Courses",
+                "Books & Reading",
+                "Travel & Photos",
+                "Notes & Correspondence",
+                "Voice Notes"
+            ]
+        ),
+        CategoryItem(
+            name: "Media & Archive",
+            icon: "archivebox.fill",
+            colorHex: "AC8E68",
+            keywords: ["screenshot", "screenrecording", "capture", "recording", "img", "photo", "image", "video", "audio", "music", "wallpaper", "installer", "setup", "dmg", "pkg", "backup", "zip", "captura", "foto", "musica"],
+            extensions: ["png", "jpg", "jpeg", "heic", "webp", "avif", "gif", "mp4", "mov", "mp3", "wav", "m4a", "dmg", "pkg", "zip", "tar", "gz", "7z", "rar", "txt", "md"],
+            subtopics: [
+                "Screenshots",
+                "Screen Recordings",
+                "Photos",
+                "Videos",
+                "Music & Audio",
+                "Installers",
+                "Archives & Backups"
+            ]
+        )
+    ]
+
+    private static let spanishCategories: [CategoryItem] = [
         CategoryItem(
             name: "Trabajo y Negocios",
             icon: "building.2.fill",
@@ -116,9 +211,13 @@ extension Profile {
 extension Profile {
     static let subtopicAliases: [String: [String]] = [:]
     /// Ejemplos para la IA de nombres que el dictado suele oír mal.
-    static let voiceNameExamples = " (por ejemplo: 'por divo'=Ordivo)"
+    static var voiceNameExamples: String {
+        L10n.t(" (e.g. 'or devo'=Ordivo)", " (por ejemplo: 'por divo'=Ordivo)")
+    }
     /// Ejemplos para la IA de documentos que mandan sobre la carpeta de origen.
-    static let aiDocumentExamples = "(ej: un diploma, un examen, una fórmula médica o un documento bancario o de impuestos)"
+    static var aiDocumentExamples: String {
+        L10n.t("(e.g. a diploma, exam, medical prescription, bank statement, or tax filing)", "(ej: un diploma, un examen, una fórmula médica o un documento bancario o de impuestos)")
+    }
 }
 
 extension HybridClassifier {
@@ -150,7 +249,7 @@ extension HybridClassifier {
         guard let strong = detectOwnFileStrongPillar(features: features) else { return }
         if (strong.pillarKey == "personal" && pillars.personal) || (strong.pillarKey == "finanzas" && pillars.finance) {
             score += features.documentType != nil ? 22.0 : 14.5
-            reasons.insert("Tipo: \(strong.label)", at: 0)
+            reasons.insert(L10n.t("Type: \(strong.label)", "Tipo: \(strong.label)"), at: 0)
         }
     }
 }
@@ -160,31 +259,32 @@ extension HybridClassifier {
 extension ReviewedTopic {
     var category: String {
         switch self {
-        case .client: return "Clientes"
-        case .exogenous, .supplier, .templates, .legal, .payment, .invoice, .insurance, .tax, .bank: return "Finanzas y Legal"
-        case .business: return "Trabajo y Negocios"
-        default: return "Personal y Formación"
+        case .client: return L10n.t("Clients", "Clientes")
+        case .exogenous, .supplier, .templates, .legal, .payment, .invoice, .insurance, .tax, .bank:
+            return L10n.t("Finance & Legal", "Finanzas y Legal")
+        case .business: return L10n.t("Work & Business", "Trabajo y Negocios")
+        default: return L10n.t("Personal & Learning", "Personal y Formación")
         }
     }
     var path: String {
         switch self {
-        case .client: return "Propuestas y Cotizaciones"
-        case .exogenous, .tax: return "Impuestos"
-        case .supplier, .templates: return "Plantillas y Presupuestos"
-        case .legal: return "Contratos y Legal"
-        case .payment: return "Pagos y Comprobantes"
-        case .invoice: return "Facturas y Cuentas de Cobro"
-        case .insurance: return "Seguros y Trámites"
-        case .bank: return "Bancos y Extractos"
-        case .business: return "Documentos de Empresa"
-        case .identity: return "Identidad y Documentos"
-        case .cv: return "Hoja de Vida"
-        case .book: return "Libros y Lectura"
-        case .medical: return "Salud"
-        case .notes, .personal: return "Notas y Correspondencia"
-        case .travel: return "Viajes y Fotos"
+        case .client: return L10n.t("Proposals & Quotes", "Propuestas y Cotizaciones")
+        case .exogenous, .tax: return L10n.t("Taxes", "Impuestos")
+        case .supplier, .templates: return L10n.t("Templates & Budgets", "Plantillas y Presupuestos")
+        case .legal: return L10n.t("Contracts & Legal", "Contratos y Legal")
+        case .payment: return L10n.t("Payments & Receipts", "Pagos y Comprobantes")
+        case .invoice: return L10n.t("Invoices & Billing", "Facturas y Cuentas de Cobro")
+        case .insurance: return L10n.t("Insurance & Forms", "Seguros y Trámites")
+        case .bank: return L10n.t("Banks & Statements", "Bancos y Extractos")
+        case .business: return L10n.t("Company Documents", "Documentos de Empresa")
+        case .identity: return L10n.t("Identity & Documents", "Identidad y Documentos")
+        case .cv: return L10n.t("Resume & CV", "Hoja de Vida")
+        case .book: return L10n.t("Books & Reading", "Libros y Lectura")
+        case .medical: return L10n.t("Health", "Salud")
+        case .notes, .personal: return L10n.t("Notes & Correspondence", "Notas y Correspondencia")
+        case .travel: return L10n.t("Travel & Photos", "Viajes y Fotos")
         case .diploma, .course, .finance, .stats, .trade, .management, .economics, .psychology, .nebrija:
-            return "Estudios y Cursos"
+            return L10n.t("Studies & Courses", "Estudios y Cursos")
         }
     }
 }
@@ -196,22 +296,24 @@ extension FileFeatures {
 
 extension DeepDocumentClue {
     var route: (category: String, path: String, score: Double, reason: String)? {
-        let personal = "Personal y Formación", finance = "Finanzas y Legal"
-        let books = "Libros y Lectura", study = "Estudios y Cursos"
+        let personal = L10n.t("Personal & Learning", "Personal y Formación")
+        let finance = L10n.t("Finance & Legal", "Finanzas y Legal")
+        let books = L10n.t("Books & Reading", "Libros y Lectura")
+        let study = L10n.t("Studies & Courses", "Estudios y Cursos")
         switch self {
-        case .publication: return (personal, books, 0.76, "Lectura · Estructura y créditos de publicación")
-        case .article: return (personal, books, 0.73, "Lectura · Artículo con referencias y datos de publicación")
-        case .uncertainReading: return (personal, books, 0.58, "Posible publicación · Faltan créditos concluyentes")
-        case .course: return (personal, study, 0.74, "Formación · Programa o consigna de clase")
-        case .englishLesson: return (personal, study, 0.74, "Formación · Ejercicios de inglés")
-        case .financeExercise: return (personal, study, 0.74, "Ejercicio financiero · Consigna y cálculos")
-        case .statisticsExercise: return (personal, study, 0.73, "Estadística · Consigna y variables")
-        case .correspondence: return (personal, "Notas y Correspondencia", 0.56, "Correspondencia · Confirmar asunto y destinatario")
-        case .medical: return (personal, "Salud", 0.56, "Posible informe clínico · Confirmar titular")
-        case .legal: return (finance, "Contratos y Legal", 0.57, "Documento jurídico · Confirmar partes")
-        case .tax: return (finance, "Impuestos", 0.56, "Documento tributario · Confirmar titular")
-        case .transaction: return (finance, "Pagos y Comprobantes", 0.59, "Comprobante · Confirmar titular")
-        case .personalBudget: return (finance, "Plantillas y Presupuestos", 0.56, "Presupuesto doméstico · Revisar destino")
+        case .publication: return (personal, books, 0.76, L10n.t("Reading · Publication structure & credits", "Lectura · Estructura y créditos de publicación"))
+        case .article: return (personal, books, 0.73, L10n.t("Reading · Article with references", "Lectura · Artículo con referencias y datos de publicación"))
+        case .uncertainReading: return (personal, books, 0.58, L10n.t("Possible publication · Missing clear credits", "Posible publicación · Faltan créditos concluyentes"))
+        case .course: return (personal, study, 0.74, L10n.t("Learning · Course syllabus or prompt", "Formación · Programa o consigna de clase"))
+        case .englishLesson: return (personal, study, 0.74, L10n.t("Learning · English exercises", "Formación · Ejercicios de inglés"))
+        case .financeExercise: return (personal, study, 0.74, L10n.t("Finance exercise · Prompt & calculations", "Ejercicio financiero · Consigna y cálculos"))
+        case .statisticsExercise: return (personal, study, 0.73, L10n.t("Statistics · Prompt & variables", "Estadística · Consigna y variables"))
+        case .correspondence: return (personal, L10n.t("Notes & Correspondence", "Notas y Correspondencia"), 0.56, L10n.t("Correspondence · Confirm subject & recipient", "Correspondencia · Confirmar asunto y destinatario"))
+        case .medical: return (personal, L10n.t("Health", "Salud"), 0.56, L10n.t("Possible medical record · Confirm owner", "Posible informe clínico · Confirmar titular"))
+        case .legal: return (finance, L10n.t("Contracts & Legal", "Contratos y Legal"), 0.57, L10n.t("Legal document · Confirm parties", "Documento jurídico · Confirmar partes"))
+        case .tax: return (finance, L10n.t("Taxes", "Impuestos"), 0.56, L10n.t("Tax document · Confirm owner", "Documento tributario · Confirmar titular"))
+        case .transaction: return (finance, L10n.t("Payments & Receipts", "Pagos y Comprobantes"), 0.59, L10n.t("Payment receipt · Confirm owner", "Comprobante · Confirmar titular"))
+        case .personalBudget: return (finance, L10n.t("Templates & Budgets", "Plantillas y Presupuestos"), 0.56, L10n.t("Household budget · Review destination", "Presupuesto doméstico · Revisar destino"))
         case .namedInitiative, .productCost, .project, .noneFound: return nil
         }
     }
@@ -257,14 +359,22 @@ extension Profile {
     static func schoolNameWords(contentSet: Set<String>, features: FileFeatures) -> [String]? { nil }
 
     /// Nombres propios y términos que el dictado debe reconocer.
-    static let speechTerms: [String] = [
-        "Ordivo", "PDF", "DIAN", "RUT", "SOAT", "Nequi", "Daviplata", "Bancolombia",
-        "Google Drive", "iCloud", "GitHub", "n8n", "MCP", "Ollama"
-    ]
+    static var speechTerms: [String] {
+        if L10n.isSpanish {
+            return [
+                "Ordivo", "PDF", "DIAN", "RUT", "SOAT", "Nequi", "Daviplata", "Bancolombia",
+                "Google Drive", "iCloud", "GitHub", "n8n", "MCP", "Ollama"
+            ]
+        }
+        return [
+            "Ordivo", "PDF", "Invoice", "Receipt", "Tax", "Contract",
+            "Google Drive", "iCloud", "GitHub", "n8n", "MCP", "Ollama"
+        ]
+    }
 
     /// Correcciones de lo que el dictado suele oír mal.
     static let speechCorrections: [(pattern: String, replacement: String)] = [
-        (#"\b(por divo|gordivo|ordigo|ordibo|or divo)\b"#, "Ordivo"),
+        (#"\b(por divo|gordivo|ordigo|ordibo|or divo|or devo)\b"#, "Ordivo"),
         (#"\b(ene ocho ene|n 8 n|en ocho en|n8n)\b"#, "n8n"),
         (#"\b(dían|dián|la dian)\b"#, "DIAN")
     ]
@@ -281,11 +391,11 @@ extension Profile {
             .flatMap { ["\(cloud)/\($0)/My Drive", "\(cloud)/\($0)/Mi unidad"] }
             .first { FileManager.default.fileExists(atPath: $0) }
         return [
-            ("Descargas", "arrow.down.circle", "\(home)/Downloads"),
-            ("iCloud Descargas", "icloud", "\(home)/Library/Mobile Documents/com~apple~CloudDocs/Downloads"),
+            (L10n.t("Downloads", "Descargas"), "arrow.down.circle", "\(home)/Downloads"),
+            (L10n.t("iCloud Downloads", "iCloud Descargas"), "icloud", "\(home)/Library/Mobile Documents/com~apple~CloudDocs/Downloads"),
             ("Google Drive", "externaldrive.badge.icloud", drive ?? "\(cloud)/GoogleDrive"),
-            ("Documentos", "doc.on.doc", "\(home)/Documents"),
-            ("Escritorio", "menubar.dock.rectangle", "\(home)/Desktop")
+            (L10n.t("Documents", "Documentos"), "doc.on.doc", "\(home)/Documents"),
+            (L10n.t("Desktop", "Escritorio"), "menubar.dock.rectangle", "\(home)/Desktop")
         ]
     }
 }

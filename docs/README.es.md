@@ -30,6 +30,8 @@
   <p>
     <a href="https://github.com/csmunozgonzalez/ordivo/releases/latest"><strong>⬇ Descargar v1.0.0</strong></a>
     ·
+    <a href="#demo">Demo</a>
+    ·
     <a href="#características">Características</a>
     ·
     <a href="#las-seis-secciones">Interfaz</a>
@@ -45,6 +47,10 @@
 ---
 
 **Ordivo** es un organizador de archivos **100% nativo para macOS** construido con **SwiftUI, AppKit, Apple Vision y Core ML** que clasifica, renombra, deduplica, busca y respalda tus archivos localmente — **sin Electron, sin suscripciones, sin telemetría y con Machine Learning en tu Mac a 0 tokens** (más refuerzo opcional con Ollama / Gemini y un **servidor MCP nativo**).
+
+## Demo
+
+https://github.com/user-attachments/assets/1a380f4c-c5a3-42bd-860b-803e98109a8c
 
 ## ¿Por qué Ordivo?
 

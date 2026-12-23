@@ -30,6 +30,8 @@
   <p>
     <a href="https://github.com/csmunozgonzalez/ordivo/releases/latest"><strong>⬇ Download v1.0.0</strong></a>
     ·
+    <a href="#demo">Demo</a>
+    ·
     <a href="#features">Features</a>
     ·
     <a href="#the-six-sections">Interface</a>
@@ -45,6 +47,10 @@
 ---
 
 **Ordivo** is a **100% native macOS** file organizer built with **SwiftUI, AppKit, Apple Vision, and Core ML** that classifies, renames, deduplicates, searches, and backs up your files locally — with **zero Electron, zero subscription, zero telemetry, and 0-token on-device ML** (plus optional Ollama / Gemini AI reinforcement and a built-in **MCP server**).
+
+## Demo
+
+https://github.com/user-attachments/assets/4d8e1740-8e18-4941-b07e-338adf71e9ef
 
 ## Why Ordivo?
 

@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Build output (regenerate with ./build.sh)
+Ordivo.app/
+
+# Local copies and delivered patches (history now lives in git)
+Backups/
+*.zip
+*.patch
+
+# Private local indexes: audio/document fingerprints and decisions. Never share.
+.ordivo-local/
+
+# Reports that list personal documents
+Revision-*.md
+
+# Python
+__pycache__/
+
+# Tests compilados (Tests/run.sh)
+.build/
+
+# Perfil personal: datos privados que no se comparten ni se guardan en git
+Profiles/Personal.swift
+Profiles/PersonalTests/
+
+# Versión para compartir (./build.sh --compartir)
+dist/
+
+# Generated icon intermediates (rebuilt from Assets/AppIconRaw.png by ./build.sh)
+Assets/AppIcon.iconset/
+Assets/AppIconSquircle.png
+
+# Local agent/IDE worktrees & scratch
+.claude/

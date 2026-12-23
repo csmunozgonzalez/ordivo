@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Privacy Vulnerabilities
+    url: https://github.com/csmunozgonzalez/ordivo/security/advisories/new
+    about: Please report security or data-safety vulnerabilities privately here.
+  - name: Architecture & Documentation
+    url: https://github.com/csmunozgonzalez/ordivo/blob/main/docs/ARCHITECTURE.md
+    about: Read how Ordivo's local ML, Core ML SFace, CloudBackup, and MCP server work.

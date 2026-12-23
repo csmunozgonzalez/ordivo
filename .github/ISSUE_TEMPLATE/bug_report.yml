@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a reproducible bug or unexpected file classification/move behavior in Ordivo.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Ordivo Version
+      placeholder: "e.g., 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS Version & Architecture
+      placeholder: "e.g., macOS 15.2 (Apple Silicon M2)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly. Do not paste private file contents or personal credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Ordivo → Organize
+        2. Select folder ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: false

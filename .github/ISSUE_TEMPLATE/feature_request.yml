@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new local classifier rule, UI improvement, or workflow capability for Ordivo.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What file organization workflow feels tedious or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working (keeping Ordivo local-first and non-destructive).
+    validations:
+      required: true
+  - type: checkboxes
+    id: local-first
+    attributes:
+      label: Alignment
+      options:
+        - label: Works locally / offline by default (or degrades gracefully without cloud AI)

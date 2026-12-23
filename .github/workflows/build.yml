@@ -1,0 +1,31 @@
+name: macOS Build & Tests
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Swift & Xcode Command Line Tools
+        run: |
+          swiftc --version
+          xcrun --show-sdk-path
+
+      - name: Build Universal shareable macOS app (Generic profile)
+        run: |
+          ./build.sh --compartir --universal
+          codesign --verify --deep --strict dist/Ordivo.app
+          lipo -info dist/Ordivo.app/Contents/MacOS/Ordivo
+          lipo -info dist/Ordivo.app/Contents/Helpers/VoiceEngine
+
+      - name: Run isolated workflow test suite (Generic profile)
+        run: |
+          Tests/run.sh --generico

@@ -24,6 +24,27 @@ extension AppSettings {
     }
 }
 
+extension AppSettings {
+    /// The only saved key the chosen AI needs, if any. Reading a key can make macOS ask for the
+    /// Keychain password, so the others are never touched.
+    var secretInUse: SecretName? {
+        switch aiProvider {
+        case .none: return nil
+        case .ollama:
+            let host = URL(string: ollamaBaseURL)?.host?.lowercased() ?? ""
+            return ["", "localhost", "127.0.0.1", "[::1]", "::1"].contains(host) ? nil : .ollamaAPIKey
+        case .ollamaCloud: return ollamaCloudUseLocalProxy ? nil : .ollamaAPIKey
+        case .gemini: return .geminiAPIKey
+        }
+    }
+
+    /// The Ollama key, only when the chosen AI uses it.
+    var ollamaKeyInUse: String { secretInUse == .ollamaAPIKey ? ollamaAPIKey : "" }
+
+    /// Ollama Cloud is contacted only when it is the chosen AI.
+    var ollamaCloudURLInUse: String? { aiProvider == .ollamaCloud ? ollamaCloudBaseURL : nil }
+}
+
 protocol SecretStoring: AnyObject {
     /// The stored key, or nil when there is none or it cannot be read.
     func value(_ name: SecretName) -> String?

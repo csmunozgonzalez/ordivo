@@ -51,7 +51,7 @@ final class OrdivoMCPServer {
                 ],
                 "serverInfo": [
                     "name": "ordivo-mcp",
-                    "version": "1.0.0"
+                    "version": UpdateChecker.currentVersion
                 ]
             ])
 

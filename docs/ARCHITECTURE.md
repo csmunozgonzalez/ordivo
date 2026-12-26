@@ -38,7 +38,8 @@ Downloads / Custom Folder / Cloud Drive
 - **`DocumentAnalysis.swift`**: Fingerprinting and deep document structure helpers.
 - **`HybridClassifier.swift`**: Combines explicit user rules, person profile routing, entity/folder priors with conflict detection (*possible misplaced file*), incremental Multinomial Naive Bayes + TF-IDF cosine similarity, and optional hybrid AI calls (Ollama local, Ollama Cloud, or Gemini API) with JSON parsing and distillation back into local samples.
 - **`SmartRenamer.swift`**: Generates clean `YYYY-MM-DD_Description.ext` filenames from document types, OCR/content tokens, recognized people, and photo scenes while protecting code repositories, configs, and installers.
-- **`VoiceClassifier.swift`**: Local `SFSpeechRecognizer` dictation with project vocabulary hints and phonetic correction.
+- **`VoiceClassifier.swift`**: Local `SFSpeechRecognizer` dictation with project vocabulary hints and phonetic correction. Requests are on-device only.
+- **`UpdateChecker.swift`**: Daily, optional check of the public GitHub release page. It shows a notice and never downloads or installs.
 
 ### 2. On-Device Face Recognition (Core ML)
 - **`FaceEmbedder.swift`**: Detects faces via Apple Vision, extracts 5 facial landmarks (eyes, nose, mouth corners), applies an affine alignment transform to the `112×112` ArcFace/SFace template, and runs the bundled **`SFace.mlmodelc`** (Apache-2.0) Core ML model to produce a normalized 128-float unit embedding (`SFC1`).

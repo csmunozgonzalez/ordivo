@@ -9,7 +9,9 @@ Sources, Profiles/Generic.swift, Tests, Tools, build.sh y README. Si se indica u
 binario, busca también en sus textos. Sin perfil personal no hay nada que comprobar.
 
 El identificador de la app (CFBundleIdentifier en build.sh) identifica al
-desarrollador y va en todas las versiones, así que no cuenta.
+desarrollador y va en todas las versiones, así que no cuenta. Tampoco cuenta la
+dirección pública del repositorio que consulta el aviso de actualizaciones, y solo
+completa (usuario/ordivo): el usuario suelto sí se marca.
 """
 import pathlib
 import re
@@ -35,6 +37,10 @@ def main():
     markers = sorted({fold(m) for m in re.findall(r'"((?:[^"\\]|\\.)*)"', match.group(1)) if len(m) >= 4})
     bundle = re.search(r"<key>CFBundleIdentifier</key>\s*<string>([^<]+)</string>", (root / "build.sh").read_text())
     allowed_code = [fold(bundle.group(1))] if bundle else []
+    updates = root / "Sources" / "UpdateChecker.swift"
+    repo = re.search(r"https://api\.github\.com/repos/([\w-]+/ordivo)/releases/latest", updates.read_text()) if updates.exists() else None
+    if repo:
+        allowed_code.append(fold(repo.group(1)))
 
     def clean(text, is_doc=False):
         text = fold(text)

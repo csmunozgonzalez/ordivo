@@ -28,7 +28,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/csmunozgonzalez/ordivo/releases/latest"><strong>⬇ Download v1.0.0</strong></a>
+    <a href="https://github.com/csmunozgonzalez/ordivo/releases/latest"><strong>⬇ Download v1.0.1</strong></a>
     ·
     <a href="#demo">Demo</a>
     ·
@@ -89,10 +89,10 @@ Each section (`⌘1` … `⌘6`, `⌘,` for Settings) has its own lighting theme
 
 ### Install from GitHub Releases
 
-1. Download **`Ordivo-v1.0.0-macos-universal.zip`** from the [Latest Release](https://github.com/csmunozgonzalez/ordivo/releases/latest).
+1. Download **`Ordivo-v1.0.1-macos-universal.zip`** from the [Latest Release](https://github.com/csmunozgonzalez/ordivo/releases/latest).
 2. Verify the SHA-256 checksum listed in the release notes:
    ```bash
-   shasum -a 256 Ordivo-v1.0.0-macos-universal.zip
+   shasum -a 256 Ordivo-v1.0.1-macos-universal.zip
    ```
 3. Unzip and drag **`Ordivo.app`** into `/Applications`.
 4. **First launch (unsigned/ad-hoc open-source build):** Right-click `Ordivo.app` → **Open** (or allow it once under *System Settings → Privacy & Security*). On macOS 15 (Sequoia) or newer, if macOS still blocks the ad-hoc bundle, clear the download quarantine attribute once:
@@ -147,7 +147,7 @@ Connect Ordivo directly to Claude Desktop, Cursor, or any MCP client via `Settin
 
 ```text
 ordivo/
-├── Sources/                 # 42 modular Swift files (AppKit, SwiftUI, Vision, Core ML, MCP, L10n)
+├── Sources/                 # 43 modular Swift files (AppKit, SwiftUI, Vision, Core ML, MCP, L10n)
 ├── Profiles/                # Generic.swift (committed) + optional Personal.swift (gitignored)
 ├── Assets/                  # Master app icon (AppIconRaw.png) + Core ML SFace model (Apache-2.0)
 ├── Tests/                   # 17 isolated end-to-end Swift workflow tests + run.sh

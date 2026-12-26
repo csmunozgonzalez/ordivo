@@ -3,7 +3,7 @@ import CryptoKit
 
 // An advisory review belongs to one unchanged source file. It never confirms a move.
 enum ReviewedTopic: String, Codable {
-    case exogenous, supplier, identity, client, book, course, finance, stats, trade, templates, legal, personal, cv, diploma, payment, invoice, insurance, tax, bank, medical, notes, business, psychology, management, economics, nebrija, travel
+    case exogenous, supplier, identity, client, book, course, finance, stats, trade, templates, legal, personal, cv, diploma, payment, invoice, insurance, tax, bank, medical, notes, business, psychology, management, economics, university, travel
 }
 
 enum ReadingState: String {

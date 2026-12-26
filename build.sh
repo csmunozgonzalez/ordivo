@@ -134,9 +134,9 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.0</string>
+    <string>1.0.1</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>2</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSHighResolutionCapable</key>
@@ -195,6 +195,7 @@ SWIFT_SOURCES=(
     "$ROOT/Sources/CloudBackup.swift"
     "$ROOT/Sources/CacheCleanerService.swift"
     "$ROOT/Sources/FolderAuditorService.swift"
+    "$ROOT/Sources/UpdateChecker.swift"
     "$ROOT/Sources/MCPServer.swift"
     "$ROOT/Sources/DownloadsWatcher.swift"
     "$ROOT/Sources/Discard.swift"
@@ -234,6 +235,7 @@ fi
 rm -rf "$RESOURCES_DIR/SFace.mlmodelc"
 xcrun coremlcompiler compile "$ROOT/Assets/FaceModel/SFace.mlpackage" "$RESOURCES_DIR" >/dev/null
 cp "$ROOT/Assets/FaceModel/LICENSE-SFace.txt" "$RESOURCES_DIR/"
+cp "$ROOT/LICENSE" "$RESOURCES_DIR/LICENSE.txt"
 
 # Offline voice analysis helpers live inside the signed app.
 mkdir -p "$RESOURCES_DIR/Audio" "$CONTENTS/Helpers"

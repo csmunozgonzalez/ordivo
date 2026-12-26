@@ -11,9 +11,17 @@ enum MainMenu {
         let quitItem = NSMenuItem(title: L10n.t("Quit Ordivo", "Salir de Ordivo"), action: quit, keyEquivalent: "q")
         quitItem.target = target
 
+        let updates = UpdateChecker.shared
+        let checkItem = NSMenuItem(title: L10n.t("Check for Updates…", "Buscar actualizaciones…"), action: #selector(UpdateChecker.checkFromMenu), keyEquivalent: "")
+        let automaticItem = NSMenuItem(title: L10n.t("Check Once a Day", "Buscar una vez al día"), action: #selector(UpdateChecker.toggleAutomatic), keyEquivalent: "")
+        checkItem.target = updates
+        automaticItem.target = updates
+
         let bar = NSMenu()
         add("Ordivo", to: bar, [
             NSMenuItem(title: L10n.t("About Ordivo", "Acerca de Ordivo"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""),
+            checkItem,
+            automaticItem,
             .separator(),
             NSMenuItem(title: L10n.t("Hide Ordivo", "Ocultar Ordivo"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"),
             .separator(),

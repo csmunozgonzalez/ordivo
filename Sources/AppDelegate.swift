@@ -59,6 +59,7 @@ final class OrdivoAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
                 self?.openMainWindow()
             }
         }
+        UpdateChecker.shared.startAutomaticChecks()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

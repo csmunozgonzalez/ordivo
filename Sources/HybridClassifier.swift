@@ -975,7 +975,7 @@ final class HybridClassifier {
             aiResult = await callOllama(
                 baseURL: settings.ollamaBaseURL,
                 model: settings.ollamaModel,
-                apiKey: settings.ollamaAPIKey,
+                apiKey: settings.ollamaKeyInUse,
                 prompt: prompt,
                 features: features,
                 fileURL: fileURL,

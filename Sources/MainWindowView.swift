@@ -294,10 +294,24 @@ private struct SidebarItem: View {
 private struct NoticeStack: View {
     @ObservedObject var appState: AppState
     @ObservedObject private var voice = VoiceNoteRecorder.shared
+    @ObservedObject private var updates = UpdateChecker.shared
     @Environment(\.look) private var look
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if let update = updates.notice {
+                notice {
+                    switch update {
+                    case .available(let release):
+                        Image(systemName: "arrow.down.circle").foregroundStyle(look.accent)
+                        Text(L10n.t("Ordivo \(release.version) is available.", "Ya está disponible Ordivo \(release.version).")).lineLimit(2)
+                        Button(L10n.t("View download", "Ver descarga")) { NSWorkspace.shared.open(release.page) }.buttonStyle(PrimaryPill())
+                    case .message(let text):
+                        Text(text).lineLimit(2)
+                    }
+                    close { updates.notice = nil }
+                }
+            }
             if voice.isListening {
                 notice {
                     Circle().fill(Color(hex: "FF5A5A")).frame(width: 9, height: 9)
@@ -357,6 +371,7 @@ private struct NoticeStack: View {
         }
         .animation(.spring(duration: 0.35), value: appState.statusBanner)
         .animation(.spring(duration: 0.35), value: voice.isListening)
+        .animation(.spring(duration: 0.35), value: updates.notice)
         .animation(.spring(duration: 0.35), value: appState.discardNotice)
         .animation(.spring(duration: 0.35), value: appState.cloudNotice)
     }

@@ -28,7 +28,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/csmunozgonzalez/ordivo/releases/latest"><strong>⬇ Descargar v1.0.0</strong></a>
+    <a href="https://github.com/csmunozgonzalez/ordivo/releases/latest"><strong>⬇ Descargar v1.0.1</strong></a>
     ·
     <a href="#demo">Demo</a>
     ·
@@ -89,10 +89,10 @@ Cada sección (`⌘1` … `⌘6`, `⌘,` para Ajustes) tiene su propia luz y una
 
 ### Instalar desde GitHub Releases
 
-1. Descarga **`Ordivo-v1.0.0-macos-universal.zip`** desde la [última Release](https://github.com/csmunozgonzalez/ordivo/releases/latest).
+1. Descarga **`Ordivo-v1.0.1-macos-universal.zip`** desde la [última Release](https://github.com/csmunozgonzalez/ordivo/releases/latest).
 2. Verifica la huella SHA-256 publicada en las notas de lanzamiento:
    ```bash
-   shasum -a 256 Ordivo-v1.0.0-macos-universal.zip
+   shasum -a 256 Ordivo-v1.0.1-macos-universal.zip
    ```
 3. Descomprime y arrastra **`Ordivo.app`** a `/Applications`.
 4. **Primer arranque (compilación open-source con firma ad-hoc):** clic derecho sobre `Ordivo.app` → **Abrir** (o autorízala una vez en *Ajustes del Sistema → Privacidad y Seguridad*). En macOS 15 (Sequoia) o superior, si macOS sigue bloqueando la app ad-hoc, limpia el atributo de cuarentena una sola vez:

@@ -5,6 +5,20 @@ All notable changes to **Ordivo** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-26
+
+### Fixed
+- **Dictation is now strictly on-device:** version 1.0.0 could fall back to Apple's speech servers on Macs without offline support for the language. Ordivo now requires on-device recognition and explains how to add the language when it is missing.
+- **No cloud contact at launch:** version 1.0.0 asked `ollama.com` for its model list every time it opened, with the saved Ollama key if there was one, even when another AI was chosen. Ollama Cloud is now contacted only when you choose it.
+- **Fewer permission prompts:** a saved API key is read from the Keychain only when the chosen AI needs it.
+- **MCP server version** now always matches the app version.
+- Renamed an internal document type to a neutral name.
+
+### Added
+- **Update notice:** a daily check of the public GitHub release page, with *Check for Updates…* and an on/off option in the Ordivo menu. Nothing is downloaded or installed automatically.
+- The GNU GPLv3 text is now included inside `Ordivo.app`.
+- `UpdateCheckerWorkflow` test.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

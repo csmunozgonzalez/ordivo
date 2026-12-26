@@ -283,7 +283,7 @@ extension ReviewedTopic {
         case .medical: return L10n.t("Health", "Salud")
         case .notes, .personal: return L10n.t("Notes & Correspondence", "Notas y Correspondencia")
         case .travel: return L10n.t("Travel & Photos", "Viajes y Fotos")
-        case .diploma, .course, .finance, .stats, .trade, .management, .economics, .psychology, .nebrija:
+        case .diploma, .course, .finance, .stats, .trade, .management, .economics, .psychology, .university:
             return L10n.t("Studies & Courses", "Estudios y Cursos")
         }
     }

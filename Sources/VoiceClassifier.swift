@@ -49,15 +49,25 @@ final class VoiceNoteRecorder: ObservableObject {
         return result
     }
 
+    /// The first of these languages that this Mac can transcribe by itself.
+    nonisolated static func firstLocal(_ locales: [String], supportsLocal: (String) -> Bool) -> String? {
+        locales.first(where: supportsLocal)
+    }
+
+    /// Audio never leaves the Mac: without on-device support the request fails instead of using Apple's servers.
+    nonisolated static func makeRequest(hints: [String]) -> SFSpeechAudioBufferRecognitionRequest {
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.contextualStrings = hints
+        request.requiresOnDeviceRecognition = true
+        return request
+    }
+
     private func activeRecognizer() -> SFSpeechRecognizer? {
-        if L10n.isSpanish {
-            return SFSpeechRecognizer(locale: Locale(identifier: "es-CO"))
-                ?? SFSpeechRecognizer(locale: Locale(identifier: "es-ES"))
-                ?? SFSpeechRecognizer()
-        }
-        return SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
-            ?? SFSpeechRecognizer(locale: Locale.current)
-            ?? SFSpeechRecognizer()
+        let locales = L10n.isSpanish ? ["es-CO", "es-MX", "es-US", "es-ES"] : ["en-US", "en-GB"]
+        return Self.firstLocal(locales) {
+            SFSpeechRecognizer(locale: Locale(identifier: $0))?.supportsOnDeviceRecognition == true
+        }.flatMap { SFSpeechRecognizer(locale: Locale(identifier: $0)) }
     }
 
     func toggleRecording(for targetId: UUID, onFinished: @escaping (String) -> Void) {
@@ -94,7 +104,15 @@ final class VoiceNoteRecorder: ObservableObject {
     }
 
     private func beginAudioCapture() {
-        guard let recognizer = activeRecognizer(), recognizer.isAvailable else {
+        guard let recognizer = activeRecognizer() else {
+            errorMessage = L10n.t(
+                "This Mac cannot transcribe this language offline yet, and Ordivo never sends your voice to a server. Add the language in System Settings → Keyboard → Dictation.",
+                "Este Mac aún no puede transcribir este idioma sin conexión, y Ordivo nunca envía tu voz a un servidor. Agrega el idioma en Configuración del Sistema → Teclado → Dictado."
+            )
+            activeTargetId = nil
+            return
+        }
+        guard recognizer.isAvailable else {
             errorMessage = L10n.t(
                 "Speech recognition is not available right now.",
                 "El reconocimiento de voz no está disponible en este momento."
@@ -104,12 +122,7 @@ final class VoiceNoteRecorder: ObservableObject {
         }
 
         let engine = AVAudioEngine()
-        let request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = true
-        request.contextualStrings = dynamicVocabularyHints.isEmpty ? baseContextualTerms : dynamicVocabularyHints
-        if recognizer.supportsOnDeviceRecognition {
-            request.requiresOnDeviceRecognition = true
-        }
+        let request = Self.makeRequest(hints: dynamicVocabularyHints.isEmpty ? baseContextualTerms : dynamicVocabularyHints)
 
         let inputNode = engine.inputNode
         let format = inputNode.outputFormat(forBus: 0)

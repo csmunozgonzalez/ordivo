@@ -172,9 +172,7 @@ final class AppState: ObservableObject {
         loadDiscardMemory()
         if testSnapshot != nil { return }
         // API keys live in the Keychain. A key still in brain.json (older versions) moves there on the next save.
-        for name in SecretName.allCases where settings[secret: name].isEmpty {
-            if let stored = organizer.secrets.value(name) { settings[secret: name] = stored }
-        }
+        loadSecretInUse()
         // A brain.json that exists but cannot be read is not a fresh install: never offer to start over on top of it.
         needsSetup = !settings.hasCompletedSetup && (loaded?.stamp == nil || organizer.brainIsReadable())
         recoverApprovedMoves()
@@ -325,14 +323,22 @@ final class AppState: ObservableObject {
         destinationFreeSpace = organizer.availableDiskSpaceString(for: settings.destinationRootPath) ?? "—"
     }
 
+    private func loadSecretInUse() {
+        guard let name = settings.secretInUse, settings[secret: name].isEmpty,
+              let stored = organizer.secrets.value(name) else { return }
+        settings[secret: name] = stored
+    }
+
     func refreshSystemDetections() {
+        loadSecretInUse()
         detectedRcloneRemotes = organizer.listRcloneRemotes()
         let baseURL = settings.ollamaBaseURL
-        let cloudURL = settings.ollamaCloudBaseURL
-        let apiKey = settings.ollamaAPIKey
+        let cloudURL = settings.ollamaCloudURLInUse
+        let apiKey = settings.ollamaKeyInUse
         Task {
             let localModels = await HybridClassifier.fetchLocalOllamaModels(baseURL: baseURL, apiKey: apiKey)
-            let cloudModels = await HybridClassifier.fetchLocalOllamaModels(baseURL: cloudURL, apiKey: apiKey)
+            var cloudModels: [String] = []
+            if let cloudURL { cloudModels = await HybridClassifier.fetchLocalOllamaModels(baseURL: cloudURL, apiKey: apiKey) }
             await MainActor.run {
                 self.detectedOllamaModels = localModels
                 self.detectedOllamaCloudModels = cloudModels
